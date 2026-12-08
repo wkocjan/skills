@@ -1,5 +1,7 @@
 # skills
 
+[![skills.sh](https://skills.sh/b/wkocjan/skills)](https://skills.sh/wkocjan/skills)
+
 Agent skills I use with Claude Code and Codex.
 
 ## ux-audit
