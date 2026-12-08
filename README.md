@@ -1,0 +1,24 @@
+# skills
+
+Agent skills I use with Claude Code and Codex.
+
+## ux-audit
+
+Checks your app the way real people meet it: a stranger on their phone, someone with an empty account, someone with years of data. Reports where they don't understand a screen, a term or what a button will do, and where they get stuck.
+
+- On the first run it sets up personas and scenarios for your project and saves them in `.agents/user-personas.md`.
+- Checks mobile and desktop in a fresh browser, opening every button and link one step deep.
+- Writes an HTML report a product manager can read: who it works for, where it doesn't, with screenshots.
+- Judges the interface, not your content or placeholder text.
+
+Install:
+
+```bash
+npx skills add wkocjan/skills --skill ux-audit
+```
+
+Then ask your agent `/ux-audit` to check your uncommitted change, or "ux audit the whole app".
+
+## License
+
+MIT
