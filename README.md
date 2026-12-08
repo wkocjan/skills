@@ -6,9 +6,9 @@ Agent skills I use with Claude Code and Codex.
 
 ## persona-lens
 
-https://github.com/user-attachments/assets/25132c36-7044-4103-ae77-3f9db55a9daf
+https://github.com/user-attachments/assets/e7f09c55-863b-4727-84c5-4068afcaf658
 
-Checks your app the way real people meet it: a stranger on their phone, someone with an empty account, someone with years of data. Reports where they don't understand a screen, a term or what a button will do, and where they get stuck.
+Checks your product the way real people meet it, whether it's an app, a site or a shop: a stranger on their phone, someone with an empty account, someone with years of data. Reports where they don't understand a screen, a term or what a button will do, and where they get stuck.
 
 - On the first run it sets up personas and scenarios for your project and saves them in `.agents/user-personas.md`.
 - Checks mobile and desktop in a fresh browser, opening every button and link one step deep.
