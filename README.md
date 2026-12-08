@@ -6,7 +6,7 @@ Agent skills I use with Claude Code and Codex.
 
 ## persona-lens
 
-https://github.com/user-attachments/assets/0ab7c8d2-e8ac-4ada-893b-894dc8baf4cd
+https://github.com/user-attachments/assets/25132c36-7044-4103-ae77-3f9db55a9daf
 
 Checks your app the way real people meet it: a stranger on their phone, someone with an empty account, someone with years of data. Reports where they don't understand a screen, a term or what a button will do, and where they get stuck.
 
