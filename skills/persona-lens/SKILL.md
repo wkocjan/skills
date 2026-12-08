@@ -1,9 +1,9 @@
 ---
-name: ux-audit
-description: "Checks a change, or the whole product, as each kind of user in each situation they meet it in (first visit, empty account, first action, long-time user with lots of data, and the product's own states), on mobile and desktop. Reports where they don't understand the product, the screen, a term, or what an action will do, and where they get stuck. Sets up personas and scenarios per project on first run and keeps them current. Use for /ux-audit, \"UX audit\", \"audyt UX\", \"check this for every user\", \"does this work for new and old users\"."
+name: persona-lens
+description: "Checks a change, or the whole product, as each kind of user in each situation they meet it in (first visit, empty account, first action, long-time user with lots of data, and the product's own states), on mobile and desktop. Reports where they don't understand the product, the screen, a term, or what an action will do, and where they get stuck. Sets up personas and scenarios per project on first run and keeps them current. Use for /persona-lens, /ux-audit, \"UX audit\", \"audyt UX\", \"check this for every user\", \"does this work for new and old users\"."
 ---
 
-# UX Audit
+# Persona Lens
 
 Look at a change, or the whole product, the way real people meet it: a stranger
 on their phone, someone with an empty account, someone with five years of data.
@@ -77,7 +77,7 @@ Ask once to confirm or edit, then save to `.agents/user-personas.md`:
 |----|----------|-------------------------|
 | S1 | First visit from a search | fresh browser, `/blog/getting-started` |
 | S2 | Signed up, nothing created yet | `npm run seed -- --empty`, login in the seed file |
-| S3 | Two years of daily use | `.agents/ux-audit-seed.ts s3`, `ux-s3@example.test` |
+| S3 | Two years of daily use | `.agents/persona-lens-seed.ts s3`, `ux-s3@example.test` |
 ```
 
 No real passwords in the file; local test passwords live in the seed (step
@@ -145,7 +145,7 @@ so, ask once whether you may create local test accounts and data, listing what
 each scenario needs (an empty account, one with two years of data). Only after
 a yes, and only on a local database you are sure is not production:
 
-- Write `.agents/ux-audit-seed.<ext>` in the project's language. It creates
+- Write `.agents/persona-lens-seed.<ext>` in the project's language. It creates
   each scenario's account and data, can run again without duplicates, and
   refuses to run unless the database is local.
 - Use one recognizable email per scenario (`ux-s3@example.test`) and one local
@@ -253,7 +253,7 @@ a browser and none is BAD. Otherwise **Hold**.
 ## 6. Report
 
 Put screenshots in `shots/` and the report in
-`~/.ux-audit/<project>/<date>-<change, or "whole-product">/`.
+`~/.persona-lens/<project>/<date>-<change, or "whole-product">/`.
 
 **HTML report.** Write one `report.html` there yourself, no script or
 template: inline CSS, screenshots linked from `shots/`. Then open it. It is for
@@ -288,7 +288,7 @@ names, code, IDs or test accounts.
 **In chat**, in the user's language, for the developer:
 
 ```markdown
-## UX audit: <change or "whole product"> — Ready | Hold
+## Persona lens: <change or "whole product"> — Ready | Hold
 
 1. **BAD** <problem> — <who, where>. Fix: <smallest change>
 2. **WARN** ...

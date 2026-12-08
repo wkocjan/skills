@@ -4,7 +4,7 @@
 
 Agent skills I use with Claude Code and Codex.
 
-## ux-audit
+## persona-lens
 
 https://github.com/user-attachments/assets/0ab7c8d2-e8ac-4ada-893b-894dc8baf4cd
 
@@ -18,10 +18,10 @@ Checks your app the way real people meet it: a stranger on their phone, someone 
 Install:
 
 ```bash
-npx skills add wkocjan/skills --skill ux-audit
+npx skills add wkocjan/skills --skill persona-lens
 ```
 
-Then ask your agent `/ux-audit` to check your uncommitted change, or "ux audit the whole app".
+Then ask your agent `/persona-lens` to check your uncommitted change, or "persona lens the whole app".
 
 ## License
 
