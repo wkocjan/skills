@@ -76,11 +76,11 @@ Ask once to confirm or edit, then save to `.agents/user-personas.md`:
 | ID | Scenario | How to reach it locally |
 |----|----------|-------------------------|
 | S1 | First visit from a search | fresh browser, `/blog/getting-started` |
-| S2 | Signed up, nothing created yet | `npm run seed -- --empty`, login in the seed file |
+| S2 | Signed up, nothing created yet | `npm run seed -- --empty`, `ux-s2@example.test` |
 | S3 | Two years of daily use | `.agents/persona-lens-seed.ts s3`, `ux-s3@example.test` |
 ```
 
-No real passwords in the file; local test passwords live in the seed (step
+No passwords in this file; they live only in `.agents/persona-lens.env` (step
 3). Don't edit other docs.
 
 ## 2. Scope
@@ -133,12 +133,14 @@ the browser (label them "mocked"); a small script into the local database (ask
 first). If nothing works, say what's missing and ask. Do the reachable
 scenarios meanwhile.
 
-**Signing in.** If a scenario needs a signed-in user, first look for test or
-sample users the project already has: docs, README, seed and fixture files,
-test setup, `.env.example`. If there are none, ask the user if they have test
-logins. Use only accounts marked as test or sample; never read real secrets from
-`.env` and never write a password into chat, the report or
-`.agents/user-personas.md`.
+**Signing in.** Passwords never enter your context: you don't read, ask for,
+print or type them. Each scenario's password lives in `.agents/persona-lens.env`
+(listed in `.gitignore`) as `PL_S3_PASSWORD=...`. To sign in, load that file in
+the shell and type the variable into the field (for example
+`agent-browser fill @e5 "$PL_S3_PASSWORD"`), so only the shell sees the value.
+The test emails can come from the project's docs, seed and fixture files or
+test setup. If the project has test accounts but the file has no passwords for
+them, ask the user to add them to that file themselves, not in chat.
 
 **Audit seed.** Most projects have no accounts or data for their personas. If
 so, ask once whether you may create local test accounts and data, listing what
@@ -148,8 +150,9 @@ a yes, and only on a local database you are sure is not production:
 - Write `.agents/persona-lens-seed.<ext>` in the project's language. It creates
   each scenario's account and data, can run again without duplicates, and
   refuses to run unless the database is local.
-- Use one recognizable email per scenario (`ux-s3@example.test`) and one local
-  test password, kept in the seed. Never a real one.
+- Use one recognizable email per scenario (`ux-s3@example.test`). The seed
+  generates a random password for each, writes it to
+  `.agents/persona-lens.env` and never prints it.
 - Fill in "How to reach it locally" in `.agents/user-personas.md`: the seed
   command and the email.
 
@@ -300,5 +303,5 @@ Add file names where they help, problems outside the change (one line each),
 and accounts or data you created. Zero findings is a fine result.
 
 When done, close the browser and stop only the server you started. The only
-new files in the project are `.agents/user-personas.md` and, if you wrote it,
-the audit seed.
+new files in the project are `.agents/user-personas.md` and, if you wrote
+them, the audit seed and `.agents/persona-lens.env`.
